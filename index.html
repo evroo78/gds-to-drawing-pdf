@@ -869,8 +869,8 @@ function cutSvg(){
  const pt=(o,a,b)=>[o[0]+a[0]*b,o[1]+a[1]*b];
  let o='<g stroke="#000" fill="#000" font-family="'+FAM+'" font-style="italic">';
  const ends=[[P,1],[Q,-1]];
- for(const [E,sg] of ends){const I=pt(E,d,sg*e),T=pt(E,n,AL),a1=pt(pt(T,n,-H),[-n[1],n[0]],hw),a2=pt(pt(T,n,-H),[-n[1],n[0]],-hw),Lp=pt(pt(E,n,AL-1),d,-sg*3.6);
-  o+=`<line x1="${f(E[0])}" y1="${f(E[1])}" x2="${f(I[0])}" y2="${f(I[1])}" stroke-width="0.8" fill="none"/><line x1="${f(E[0])}" y1="${f(E[1])}" x2="${f(T[0]-n[0]*H*0.6)}" y2="${f(T[1]-n[1]*H*0.6)}" stroke-width="0.35" fill="none"/><path d="M${f(T[0])} ${f(T[1])}L${f(a1[0])} ${f(a1[1])}L${f(a2[0])} ${f(a2[1])}Z" stroke="none"/><text x="${f(Lp[0])}" y="${f(Lp[1]+1.8)}" font-size="5" text-anchor="middle" stroke="none">${esc($('cutl').value||'А')}</text>`}
+ for(const [E,sg] of ends){const I=pt(E,d,sg*e),C=pt(E,d,sg*e/2),T=C,S0=pt(C,n,-AL),a1=pt(pt(T,n,-H),[-n[1],n[0]],hw),a2=pt(pt(T,n,-H),[-n[1],n[0]],-hw),Lp=pt(pt(S0,n,2.2),d,-sg*4.2);
+  o+=`<line x1="${f(E[0])}" y1="${f(E[1])}" x2="${f(I[0])}" y2="${f(I[1])}" stroke-width="0.8" fill="none"/><line x1="${f(S0[0])}" y1="${f(S0[1])}" x2="${f(T[0]-n[0]*H*0.6)}" y2="${f(T[1]-n[1]*H*0.6)}" stroke-width="0.35" fill="none"/><path d="M${f(T[0])} ${f(T[1])}L${f(a1[0])} ${f(a1[1])}L${f(a2[0])} ${f(a2[1])}Z" stroke="none"/><text x="${f(Lp[0])}" y="${f(Lp[1]+1.8)}" font-size="5" text-anchor="middle" stroke="none">${esc($('cutl').value||'А')}</text>`}
  const C1=pt(P,d,e),C2=pt(Q,d,-e);
  o+=`<line x1="${f(C1[0])}" y1="${f(C1[1])}" x2="${f(C2[0])}" y2="${f(C2[1])}" stroke-width="0.25" stroke-dasharray="6 1.5 1 1.5" fill="none"/>`;
  return o+'</g>';
